@@ -1,0 +1,112 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - MoM Organizer</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #3271c9 0%, #cd61ed 100%);
+            display: flex; justify-content: center; align-items: center;
+            height: 100vh; overflow: hidden;
+        }
+        .signup-container { width: 100%; max-width: 420px; padding: 0 20px; }
+        .signup-box {
+            background: #fff; padding: 40px; border-radius: 10px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+            text-align: center; transition: transform 0.3s ease-in-out;
+        }
+        .signup-box:hover { transform: translateY(-4px); }
+        .page-header { margin-bottom: 30px; border-bottom: 1px solid #e0e0e0; padding-bottom: 20px; }
+        .signup-page-logo { width: 90px; margin-bottom: 15px; }
+        .page-header h1 { font-size: 26px; color: #002244; font-weight: 600; }
+        .input-group { margin-bottom: 25px; text-align: left; }
+        .input-group input {
+            width: 100%; padding: 12px 0; font-size: 16px; border: none;
+            border-bottom: 2px solid #ccc; background: transparent; outline: none;
+        }
+        .input-group input:focus { border-bottom-color: #0066cc; }
+        .signup-btn {
+            width: 100%; padding: 16px; background: #0066cc; color: #fff;
+            border: none; border-radius: 6px; font-size: 18px; font-weight: bold;
+            cursor: pointer; margin-top: 15px;
+            box-shadow: 0 6px 15px rgba(0, 102, 204, 0.4);
+            transition: background 0.3s, transform 0.3s;
+        }
+        .signup-btn:hover { background: #0056b3; transform: translateY(-2px); }
+        .redirect-link { margin-top: 20px; font-size: 14px; }
+        .redirect-link a { color: #0066cc; text-decoration: none; }
+        .redirect-link a:hover { text-decoration: underline; }
+        .error-msg { color: #d10000; font-size: 14px; margin-top: 15px; }
+    </style>
+</head>
+<body>
+    <div class="signup-container">
+        <div class="signup-box">
+            <div class="page-header">
+                <img src="{% static 'images/pccoerlogo.png' %}" alt="MoM Organizer Logo" class="signup-page-logo">
+                <h1>Create Account</h1>
+            </div>
+
+            <!--<form method="POST">
+                {% csrf_token %}
+                <div class="input-group">
+                    <input type="text" name="username" placeholder="Username" required>
+                </div>
+                <div class="input-group">
+                    <input type="email" name="email" placeholder="Email" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" name="password1" placeholder="Password" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" name="password2" placeholder="Confirm Password" required>
+                </div>
+                <button type="submit" class="signup-btn">Sign Up</button>
+            </form>-->
+            <form method="POST">
+    {% csrf_token %}
+    <div class="input-group">
+        <input type="text" name="username" placeholder="Username" required>
+    </div>
+    <div class="input-group">
+        <input type="email" name="email" placeholder="Email" required>
+    </div>
+    <div class="input-group">
+        <input type="password" name="password1" placeholder="Password" required>
+    </div>
+    <div class="input-group">
+        <input type="password" name="password2" placeholder="Confirm Password" required>
+    </div>
+
+    <!-- ✅ New Role Field -->
+    <div class="input-group">
+        <select name="role" required>
+            <option value="">Select Role</option>
+            <option value="faculty">Faculty</option>
+            <option value="course_coordinator">Course Coordinator</option>
+            <option value="module_coordinator">Module Coordinator</option>
+            <option value="pac">PAC</option>
+            <option value="dfb">DFB</option>
+            <option value="cdc">CDC</option>
+        </select>
+    </div>
+
+    <button type="submit" class="signup-btn">Sign Up</button>
+</form>
+
+
+            <div class="redirect-link">
+                <p>Already have an account? <a href="{% url 'login' %}">Login here</a></p>
+            </div>
+
+            {% if error %}
+                <p class="error-msg">{{ error }}</p>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
